@@ -19,39 +19,31 @@ public class OracleClassifier extends AbstractClassifier {
 	 */
 	private static final long serialVersionUID = -689172309887107421L;
 	
-	private int numClasses =0;
-	private boolean initialised=false;
-
-
 	@Override
 	public boolean isRandomizable() {
-		// TODO Auto-generated method stub
 		return false;
 	}
 
+	/**
+	 * Returns a one-hot vote for the true class of the instance.
+	 * Works without prior training; returns all zeros when the class value is missing.
+	 */
 	@Override
 	public double[] getVotesForInstance(Instance inst) {
-		double[] prediction = new double[numClasses];
-		prediction[(int) inst.classValue()]=1.0;
+		double[] prediction = new double[inst.numClasses()];
+		if(!inst.classIsMissing())
+			prediction[(int) inst.classValue()]=1.0;
 		return prediction;
 	}
 
 	@Override
 	public void resetLearningImpl() {
-		this.initialised=false;
+		// Nothing to reset: the oracle has no model.
 	}
-	
 
 	@Override
 	public void trainOnInstanceImpl(Instance inst) {
-		this.initialise(inst);
-	}
-	
-	private void initialise(Instance instance) {
-		if(!this.initialised) {
-			this.numClasses = instance.numClasses();
-			this.initialised=true;
-		}
+		// Nothing to learn: the oracle reads the true class at prediction time.
 	}
 
 	@Override

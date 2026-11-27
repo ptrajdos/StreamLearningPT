@@ -135,7 +135,7 @@ public class OnlineQualityUpdatedEnsemble extends AbstractClassifier implements 
 		this.activeClassifiers=0;
 		this.instancesProcessed=0;
 		
-		this.combiner = (GeneralCombiner) getPreparedClassOption(this.combinerOption);
+		this.combiner = (ClassifierResponseSimpleCombiner) getPreparedClassOption(this.combinerOption);
 		
 		this.qualityThreshold = this.qualityThresholdOption.getValue();
 		

@@ -37,6 +37,20 @@ public class OracleClassifierTest extends AbstractMultipleClassifierTestCase {
 	}
 	
 	
+	public void testVotesBeforeTraining() {
+		RandomDataGenerator gen = new RandomDataGenerator();
+		WekaToSamoaInstanceConverter conv = new WekaToSamoaInstanceConverter();
+		Instances data = conv.samoaInstances(gen.generateData());
+		Instance testInstance = data.get(0);
+
+		OracleClassifier oracle = new OracleClassifier();
+		oracle.prepareForUse();
+		double[] votes = oracle.getVotesForInstance(testInstance);
+
+		assertEquals("Vote length", testInstance.numClasses(), votes.length);
+		assertEquals("Vote for true class", 1.0, votes[(int) testInstance.classValue()], 0.0);
+	}
+
 	 /**
 	   * Returns a test suite.
 	   *

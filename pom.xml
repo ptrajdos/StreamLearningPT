@@ -108,12 +108,28 @@
         <groupId>com.github.ptrajdos</groupId>
         <artifactId>WekaTools</artifactId>
         <version>[1.5.0,)</version>
+      <exclusions>
+        <!-- ssj (from moa 2023.x via meka) depends on dsol, which is only hosted on a
+             plain-HTTP repository that Maven 3.8+ blocks. Not needed by this project. -->
+        <exclusion>
+          <groupId>ca.umontreal.iro</groupId>
+          <artifactId>ssj</artifactId>
+        </exclusion>
+      </exclusions>
     </dependency>
 
     <dependency>
         <groupId>com.github.ptrajdos</groupId>
         <artifactId>MulanTools</artifactId>
         <version>[0.0.2,)</version>
+      <exclusions>
+        <!-- ssj (from moa 2023.x via meka) depends on dsol, which is only hosted on a
+             plain-HTTP repository that Maven 3.8+ blocks. Not needed by this project. -->
+        <exclusion>
+          <groupId>ca.umontreal.iro</groupId>
+          <artifactId>ssj</artifactId>
+        </exclusion>
+      </exclusions>
     </dependency>
 
     <dependency>
@@ -143,6 +159,14 @@
       <groupId>com.github.ptrajdos</groupId>
       <artifactId>WekaEnsembleSystems</artifactId>
       <version>[1.6.0,)</version>
+      <exclusions>
+        <!-- ssj (from moa 2023.x via meka) depends on dsol, which is only hosted on a
+             plain-HTTP repository that Maven 3.8+ blocks. Not needed by this project. -->
+        <exclusion>
+          <groupId>ca.umontreal.iro</groupId>
+          <artifactId>ssj</artifactId>
+        </exclusion>
+      </exclusions>
     </dependency>
 
       <dependency>
@@ -151,6 +175,14 @@
       <version>[1.6.0,)</version>
       <type>test-jar</type>
       <scope>test</scope>
+      <exclusions>
+        <!-- ssj (from moa 2023.x via meka) depends on dsol, which is only hosted on a
+             plain-HTTP repository that Maven 3.8+ blocks. Not needed by this project. -->
+        <exclusion>
+          <groupId>ca.umontreal.iro</groupId>
+          <artifactId>ssj</artifactId>
+        </exclusion>
+      </exclusions>
     </dependency>
 
 	

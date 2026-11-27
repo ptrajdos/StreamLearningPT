@@ -40,10 +40,24 @@ public class GeneralCombiner extends AbstractOptionHandler implements Classifier
 	protected double eps=1E-6;
 	
 	public GeneralCombiner() {
+		this.combiner = this.createInternalCombiner();
+	}
+
+	/**
+	 * Creates the internal combiner described by the current value of {@link #internalCombiner}.
+	 */
+	/**
+	 * @return the internal combiner currently in use
+	 */
+	public OutputCombiner getInternalCombiner() {
+		return this.combiner;
+	}
+
+	protected OutputCombiner createInternalCombiner() {
 		try {
-			this.combiner =(OutputCombiner) WEKAClassOption.cliStringToObject(this.internalCombiner.getValueAsCLIString(), OutputCombiner.class, null);
+			return (OutputCombiner) WEKAClassOption.cliStringToObject(this.internalCombiner.getValueAsCLIString(), OutputCombiner.class, null);
 		} catch (Exception e) {
-			e.printStackTrace();
+			throw new IllegalArgumentException("Cannot create internal combiner: " + this.internalCombiner.getValueAsCLIString(), e);
 		}
 	}
 
@@ -112,8 +126,7 @@ public class GeneralCombiner extends AbstractOptionHandler implements Classifier
 
 	@Override
 	protected void prepareForUseImpl(TaskMonitor monitor, ObjectRepository repository) {
-		// TODO Auto-generated method stub
-		
+		this.combiner = this.createInternalCombiner();
 	}
 	
 	
